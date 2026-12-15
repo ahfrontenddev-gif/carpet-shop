@@ -5,8 +5,13 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { addProductAction } from "@/actions/cartActions";
+import type { Product } from "@/types/product";
 
-const Client = ({ data }) => {
+type Props = {
+  data: Product;
+};
+
+const Client = ({ data }: Props) => {
   const [selectedColor, setSelectedColor] = useState(0);
   const [quantity, setQuantity] = useState(1);
   const [loading, setLoading] = useState(false);
@@ -18,11 +23,7 @@ const Client = ({ data }) => {
     try {
       setLoading(true);
 
-      await addProductAction(
-        data.$id,
-        quantity,
-        colors[selectedColor]
-      );
+      await addProductAction(data.$id);
 
       toast.success("محصول به سبد خرید اضافه شد");
       router.refresh();

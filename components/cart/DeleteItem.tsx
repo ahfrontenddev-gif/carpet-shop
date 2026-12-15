@@ -1,9 +1,14 @@
 "use client";
+
 import { removeCartAction } from "@/actions/cartActions";
 import { Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 
-const DeleteItem = ({ data: cartId }) => {
+type Props = {
+  data: string;
+};
+
+const DeleteItem = ({ data: cartId }: Props) => {
   const router = useRouter();
 
   const handleRemove = async () => {

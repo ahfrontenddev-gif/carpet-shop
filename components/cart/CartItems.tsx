@@ -4,7 +4,15 @@ import Image from "next/image";
 import QuantityButton from "./QuantityButton";
 import DeleteItem from "./DeleteItem";
 
-async function CartItems({ data, products }) {
+import type { Cart } from "@/types/cart";
+import type { Product } from "@/types/product";
+
+type Props = {
+  data: Cart[];
+  products: Product[];
+};
+
+async function CartItems({ data, products }: Props) {
   return (
     <section className="space-y-4">
       <div className="flex items-center justify-between rounded-2xl bg-(--color-warm-white) px-6 py-4">

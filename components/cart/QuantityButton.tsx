@@ -1,16 +1,26 @@
+
 "use client";
 
-import { decreaseCartAction, increaseCartAction } from "@/actions/cartActions";
+import {
+  decreaseCartAction,
+  increaseCartAction,
+} from "@/actions/cartActions";
 import { Minus, Plus } from "lucide-react";
 import { useRouter } from "next/navigation";
 
-const QuantityButton = ({ quantity, data: dataID }) => {
+type Props = {
+  quantity: number;
+  data: string;
+};
+
+const QuantityButton = ({ quantity, data: dataID }: Props) => {
   const router = useRouter();
 
   const handleIncrease = async () => {
     await increaseCartAction(dataID);
     router.refresh();
   };
+
   const handleDecrease = async () => {
     if (quantity > 1) {
       await decreaseCartAction(dataID);
@@ -34,10 +44,10 @@ const QuantityButton = ({ quantity, data: dataID }) => {
         </span>
 
         <button
-          disabled={!(quantity > 1)}
+          disabled={quantity <= 1}
           onClick={handleDecrease}
           aria-label="کاهش تعداد"
-          className="text-(--color-forest)"
+          className="text-(--color-forest) disabled:opacity-40"
         >
           <Minus size={16} />
         </button>

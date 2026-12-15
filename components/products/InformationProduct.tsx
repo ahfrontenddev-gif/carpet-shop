@@ -1,11 +1,16 @@
 import { Star } from "lucide-react";
 import Client from "./Client";
+import type { Product } from "@/types/product";
 
-const InformationProduct = ({ data }) => {
+type Props = {
+  data: Product;
+};
+
+const InformationProduct = ({ data }: Props) => {
   return (
     <div className="flex flex-col">
       <h1 className="mt-5 text-4xl font-black text-[var(--color-forest)]">
-        {data.name} 
+        {data.name}
       </h1>
 
       <p className="mt-3 text-xl text-stone-500">{data.description}</p>
@@ -23,13 +28,9 @@ const InformationProduct = ({ data }) => {
       </div>
 
       <div className="mt-7">
-        <h3 className="mb-4 font-bold"> ابعاد:</h3>
-
+        <h3 className="mb-4 font-bold">ابعاد:</h3>
         <div className="flex flex-wrap gap-2">
-          <button
-            className="rounded-full border px-5 py-3 text-sm transition 
-              border-[var(--color-forest)] bg-[var(--color-forest)] text-white"
-          >
+          <button className="rounded-full border border-[var(--color-forest)] bg-[var(--color-forest)] px-5 py-3 text-sm text-white">
             {data.size}
           </button>
         </div>

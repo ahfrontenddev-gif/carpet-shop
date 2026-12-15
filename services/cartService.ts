@@ -3,6 +3,7 @@ import "server-only";
 import { CARTS_TABLE_ID, DATABASE_ID, tablesDB } from "@/lib/appwrite";
 import { ID, Query } from "node-appwrite";
 import { z } from "zod";
+import type { Cart } from "@/types/cart";
 
 const cartSchema = z.object({
   $id: z.string(),
@@ -11,7 +12,7 @@ const cartSchema = z.object({
   quantity: z.number(),
 });
 
-export async function getCarts(userId: string) {
+export async function getCarts(userId: string): Promise<Cart[]> {
   try {
     const response = await tablesDB.listRows({
       databaseId: DATABASE_ID,

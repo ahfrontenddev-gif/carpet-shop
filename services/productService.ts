@@ -1,11 +1,16 @@
 import "server-only";
 
-import { tablesDB, DATABASE_ID, PRODUCTS_TABLE_ID } from "@/lib/appwrite";
+import {
+  tablesDB,
+  DATABASE_ID,
+  PRODUCTS_TABLE_ID,
+} from "@/lib/appwrite";
+
 import { Query } from "node-appwrite";
 import { productSchema } from "@/schemas/productSchema";
 import type { Product } from "@/types/product";
 
-type ProductFilters = {
+export type ProductFilters = {
   category?: string | string[];
   price?: string;
   color?: string | string[];
@@ -43,7 +48,9 @@ export async function getProducts(
     }
 
     if (filters?.price) {
-      queries.push(Query.lessThanEqual("price", Number(filters.price)));
+      queries.push(
+        Query.lessThanEqual("price", Number(filters.price)),
+      );
     }
 
     const response = await tablesDB.listRows<Product>({
@@ -66,23 +73,28 @@ export async function getProducts(
   }
 }
 
-export async function getProduct(id: string): Promise<Product> {
+export async function getProduct(
+  id: string,
+): Promise<Product | null> {
   if (!id) return null;
+
   try {
     const data = await tablesDB.getRow<Product>({
       databaseId: DATABASE_ID,
       tableId: PRODUCTS_TABLE_ID,
       rowId: id,
     });
+
     const result = productSchema.safeParse(data);
+
     if (!result.success) {
       console.error("Product Validation Error:", result.error);
       throw new Error("Invalid product data");
     }
 
-    return data as Product[];
+    return result.data as Product;
   } catch (error) {
-    console.error("Get Products Error:", error);
-    throw new Error("دریافت محصولات با خطا مواجه شد.");
+    console.error("Get Product Error:", error);
+    throw new Error("دریافت محصول با خطا مواجه شد.");
   }
 }

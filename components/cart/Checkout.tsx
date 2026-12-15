@@ -1,7 +1,12 @@
 import Forms from "@/components/checkout/Forms";
 import ButtonCLose from "../checkout/ButtonCLose";
 
-export default function CheckoutPage({setShow}) {
+import type { Dispatch, SetStateAction } from "react";
+
+type Props = {
+  setShow: Dispatch<SetStateAction<boolean>>;
+};
+export default function CheckoutPage({setShow}:Props) {
   return (
     <main className="min-w-lvw h-screen section-spac flex items-center justify-center fixed top-[8vh] left-1/2 -translate-x-1/2 bg-gray-500/90 z-[100]">
       <div className="w-[70%] z-[100] absolute scale-90">

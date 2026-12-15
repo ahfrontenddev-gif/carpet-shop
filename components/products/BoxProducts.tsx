@@ -1,7 +1,12 @@
-import { getProducts } from "@/services/productService";
+import { getProducts, ProductFilters } from "@/services/productService";
 import Products from "./Products";
 
-async function BoxProduct({ filters }) {
+
+type Props = {
+  filters?: ProductFilters;
+};
+
+async function BoxProduct({ filters }:Props) {
   const data = await getProducts(filters);
 
   return (

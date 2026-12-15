@@ -1,17 +1,17 @@
-import {
-  ArrowLeft,
-  MessageCircleMore,
-  Sparkles,
-  Star,
-} from "lucide-react";
+import { ArrowLeft, MessageCircleMore, Sparkles, Star } from "lucide-react";
 import Image from "next/image";
 import AddToCart from "../products/AddtoCart";
 import Link from "next/link";
+import type { Product } from "@/types/product";
 
-const FeaturedProduct = ({ product }) => {
+type Props = {
+  product: Product;
+};
+
+const FeaturedProduct = ({ product }: Props) => {
   return (
     <article
-      key={product.id}
+      key={product.$id}
       className="shrink-0 relative flex items-center flex-nowrap gap-2 items-start gap-3 overflow-hidden rounded-2xl bg-[snow] shadow-xl p-3"
     >
       <span className="flex text-white text-xs absolute top-1.5 left-1.5 p-1.5 items-center gap-1 bg-(--color-gold) rounded-4xl ">

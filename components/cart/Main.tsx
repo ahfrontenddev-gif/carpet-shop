@@ -9,17 +9,21 @@ async function Main() {
   const user = await getAuthenticatedUser();
   const data = await getCarts(user.$id);
 
-  const products = await Promise.all(
-    data.map(async (item) => {
-      const newItem = await getProduct(item.productId);
+  const products = (
+    await Promise.all(
+      data.map(async (item) => {
+        const product = await getProduct(item.productId);
 
-      return {
-        ...newItem,
-        quantity: item.quantity,
-        cartId: item.$id,
-      };
-    }),
-  );
+        if (!product) return null;
+
+        return {
+          ...product,
+          quantity: item.quantity,
+          cartId: item.$id,
+        };
+      }),
+    )
+  ).filter((product) => product !== null);
 
   return (
     <>

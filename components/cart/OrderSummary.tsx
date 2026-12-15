@@ -1,7 +1,16 @@
 import { Truck } from "lucide-react";
 import ButtonOrder from "./ButtonOrder";
 
-const OrderSummary = ({ data: carts, products,user }) => {
+import type { Cart } from "@/types/cart";
+import type { Product } from "@/types/product";
+
+type Props = {
+  data: Cart[];
+  products: Product[];
+  user:  string;
+};
+
+const OrderSummary = ({ data: carts, products, user }: Props) => {
   let total = 0;
   carts.forEach((item) => {
     const product = products.find((product) => product.$id === item.productId);

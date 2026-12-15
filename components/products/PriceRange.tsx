@@ -14,7 +14,7 @@ const PriceRange = () => {
         name="price"
         step="5000000"
         value={range}
-        onChange={(e) => setRange(e.target.value)}
+        onChange={(e) => setRange(Number(e.target.value))}
         className="w-full accent-[var(--color-forest)]"
       />
       <div className="mt-3 flex justify-between text-xs text-stone-500">
