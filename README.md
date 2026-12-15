@@ -1,6 +1,6 @@
 # قالی‌خانه | فروشگاه فرش ایرانی
 
-پروژه فرانت‌اند فروشگاه فرش با Next.js، TypeScript، Tailwind CSS، Motion و Lucide React.
+پروژه فرانت‌اند فروشگاه فرش با Next.js، TypeScript، Tailwind CSS، و Lucide React.
 
 ## نصب و اجرا
 
@@ -8,8 +8,6 @@
 npm install
 npm run dev
 ```
-
-سپس آدرس `http://localhost:3000` را باز کن.
 
 ## ساختار ساده پروژه
 
@@ -24,19 +22,9 @@ npm run dev
 
 - `/` صفحه اصلی
 - `/products` محصولات
-- `/products/[slug]` جزئیات محصول
-- `/categories` دسته‌بندی‌ها
-- `/categories/[slug]` محصولات یک دسته
-- `/search` جستجو
+- `/products/[productId]` جزئیات محصول
+-  دسته‌بندی‌ها
 - `/cart` سبد خرید
 - `/checkout` تکمیل سفارش
-- `/wishlist` علاقه‌مندی‌ها
-- `/account` حساب کاربری
-- `/account/profile` پروفایل
-- `/account/orders` سفارش‌ها
 - `/about` درباره ما
 - `/contact` تماس با ما
-- `/blog` مجله
-- `/blog/[slug]` جزئیات مقاله
-
-داده‌ها فعلاً آزمایشی هستند و بک‌اند و درگاه پرداخت پیاده‌سازی نشده‌اند. Playwright در این نسخه وجود ندارد.

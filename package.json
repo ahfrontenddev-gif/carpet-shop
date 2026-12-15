@@ -11,7 +11,6 @@
   "dependencies": {
     "@appwrite.io/react": "^0.2.0",
     "lucide-react": "latest",
-    "motion": "latest",
     "next": "latest",
     "node-appwrite": "^33.0.0",
     "react": "latest",
