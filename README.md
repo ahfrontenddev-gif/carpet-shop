@@ -1,6 +1,6 @@
 # قالی‌خانه | فروشگاه فرش ایرانی
 
-پروژه فرانت‌اند فروشگاه فرش با Next.js، TypeScript، Tailwind CSS، و Lucide React.
+پروژه فرانت‌اند فروشگاه فرش با Next.js (App Rputer)، TypeScript، Tailwind CSS، و Lucide React 
 
 ## نصب و اجرا
 
