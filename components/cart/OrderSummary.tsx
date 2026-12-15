@@ -48,7 +48,7 @@ const OrderSummary = ({ data: carts, products, user }: Props) => {
         <span className="text-lg font-bold text-(--color-forest)">تومان</span>
       </div>
 
-      <ButtonOrder user={user} />
+      <ButtonOrder  />
 
       <div className="mt-5 flex items-center justify-center gap-2 font-bold text-xs text-(--color-brown)">
         <Truck size={16} />
